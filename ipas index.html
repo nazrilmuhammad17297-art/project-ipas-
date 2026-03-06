@@ -1,0 +1,228 @@
+<!DOCTYPE html><html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduStunting Premium</title><!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+        background: linear-gradient(135deg, #e8f5e9, #ffffff);
+        scroll-behavior: smooth;
+    }
+
+    header {
+        background: linear-gradient(90deg, #2e7d32, #66bb6a);
+        color: white;
+        padding: 30px 20px;
+        text-align: center;
+        animation: fadeInDown 1s ease;
+    }
+
+    nav {
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+        background: #1b5e20;
+        padding: 15px;
+    }
+
+    nav a {
+        color: white;
+        text-decoration: none;
+        font-weight: 600;
+        transition: 0.3s;
+    }
+
+    nav a:hover {
+        color: #c8e6c9;
+    }
+
+    section {
+        padding: 60px 20px;
+    }
+
+    .container {
+        max-width: 1100px;
+        margin: auto;
+    }
+
+    .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 25px;
+    }
+
+    .card {
+        background: white;
+        padding: 25px;
+        border-radius: 15px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        transition: 0.4s;
+        animation: fadeInUp 1s ease;
+    }
+
+    .card:hover {
+        transform: translateY(-10px);
+    }
+
+    .price {
+        font-size: 20px;
+        font-weight: bold;
+        color: #2e7d32;
+        margin: 10px 0;
+    }
+
+    button {
+        background: #2e7d32;
+        color: white;
+        padding: 10px 15px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        background: #1b5e20;
+    }
+
+    .cart-box, .login-box, .dashboard {
+        background: white;
+        padding: 25px;
+        border-radius: 15px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        margin-top: 20px;
+    }
+
+    input {
+        width: 100%;
+        padding: 10px;
+        margin: 10px 0;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+    }
+
+    footer {
+        background: #2e7d32;
+        color: white;
+        text-align: center;
+        padding: 20px;
+        margin-top: 40px;
+    }
+
+    .hidden {
+        display: none;
+    }
+
+    @keyframes fadeInUp {
+        from {opacity: 0; transform: translateY(40px);} 
+        to {opacity: 1; transform: translateY(0);} 
+    }
+
+    @keyframes fadeInDown {
+        from {opacity: 0; transform: translateY(-40px);} 
+        to {opacity: 1; transform: translateY(0);} 
+    }
+</style>
+
+</head>
+<body><header>
+    <h1>EduStunting Premium</h1>
+    <p>Edukasi & Produk Pencegahan Stunting</p>
+</header><nav>
+    <a href="#home">Home</a>
+    <a href="#produk">Produk</a>
+    <a href="#cart">Keranjang</a>
+    <a href="#login">Login</a>
+</nav><section id="home">
+    <div class="container">
+        <div class="card">
+            <h2>Apa Itu Stunting?</h2>
+            <p>Stunting adalah kondisi gagal tumbuh akibat kekurangan gizi kronis pada 1000 hari pertama kehidupan.</p>
+        </div>
+    </div>
+</section><section id="produk">
+    <div class="container">
+        <h2>Produk Unggulan</h2>
+        <div class="grid">
+            <div class="card">
+                <h3>Biskuit Protein Tempe</h3>
+                <p class="price">Rp 15.000</p>
+                <button onclick="addToCart('Biskuit Protein Tempe',15000)">Tambah ke Keranjang</button>
+            </div>
+            <div class="card">
+                <h3>Nugget Sayur Ikan</h3>
+                <p class="price">Rp 20.000</p>
+                <button onclick="addToCart('Nugget Sayur Ikan',20000)">Tambah ke Keranjang</button>
+            </div>
+            <div class="card">
+                <h3>Bubur MPASI Fortifikasi</h3>
+                <p class="price">Rp 18.000</p>
+                <button onclick="addToCart('Bubur MPASI Fortifikasi',18000)">Tambah ke Keranjang</button>
+            </div>
+        </div>
+    </div>
+</section><section id="cart">
+    <div class="container">
+        <h2>Keranjang Belanja</h2>
+        <div class="cart-box">
+            <ul id="cartList"></ul>
+            <h3>Total: Rp <span id="total">0</span></h3>
+        </div>
+    </div>
+</section><section id="login">
+    <div class="container">
+        <h2>Login Admin</h2>
+        <div class="login-box">
+            <input type="text" id="username" placeholder="Username">
+            <input type="password" id="password" placeholder="Password">
+            <button onclick="login()">Login</button>
+            <p id="message"></p>
+        </div><div id="dashboard" class="dashboard hidden">
+        <h2>Dashboard Admin</h2>
+        <p>Selamat datang, Admin 👋</p>
+        <p>Total Produk: 3</p>
+        <p>Total Transaksi (simulasi): Rp <span id="adminTotal">0</span></p>
+    </div>
+</div>
+
+</section><footer>
+    <p>&copy; 2026 EduStunting Premium</p>
+</footer><script>
+    let total = 0;
+
+    function addToCart(name, price) {
+        const cartList = document.getElementById("cartList");
+        const li = document.createElement("li");
+        li.textContent = name + " - Rp " + price;
+        cartList.appendChild(li);
+
+        total += price;
+        document.getElementById("total").innerText = total;
+        document.getElementById("adminTotal").innerText = total;
+    }
+
+    function login() {
+        const user = document.getElementById("username").value;
+        const pass = document.getElementById("password").value;
+        const message = document.getElementById("message");
+
+        if(user === "admin" && pass === "12345") {
+            message.style.color = "green";
+            message.innerText = "Login berhasil!";
+            document.getElementById("dashboard").classList.remove("hidden");
+        } else {
+            message.style.color = "red";
+            message.innerText = "Username atau password salah!";
+        }
+    }
+</script></body>
+</html>
